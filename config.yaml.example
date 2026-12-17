@@ -1,0 +1,22 @@
+# 微信授权代理配置文件（YAML 格式，复制为 config.yaml 后编辑）
+# 字段含义与 config.json.example 完全一致，二选一使用
+# 无状态设计：不需要 Redis 或任何数据库
+
+wechat:
+  app_id: wx1234567890abcdef
+  app_secret: your-app-secret-here
+  redirect_uri: https://auth.example.com/auth/wechat/callback
+  scope: snsapi_base        # snsapi_base（仅 openid）/ snsapi_userinfo（含昵称头像）
+
+listen_addr: ":8080"
+
+# 加密 state 与 ticket 的密钥（必填）：64 位 hex（openssl rand -hex 32）或任意强短语
+# 更换密钥会使所有进行中的授权与票据立即失效；多实例部署必须一致
+secret_key: "change-me-to-a-long-random-secret"
+
+# 允许的 target 域名后缀（含子域），可选；留空 = 允许任意 https 地址
+# 建议生产配置，防止代理被当作任意跳板；示例：
+allowed_domains: []
+# allowed_domains:
+#   - example.com
+#   - demo.org

@@ -1,0 +1,11 @@
+# 含密钥的真实配置，严禁提交
+config.yaml
+config.yml
+config.json
+.env
+
+# 构建产物
+dist/
+*.exe
+wechat-auth-proxy
+wechat-auth-proxy-linux-*

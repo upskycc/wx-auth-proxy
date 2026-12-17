@@ -1,0 +1,11 @@
+{
+  "wechat": {
+    "app_id": "wx1234567890abcdef",
+    "app_secret": "your-app-secret-here",
+    "redirect_uri": "https://auth.example.com/auth/wechat/callback",
+    "scope": "snsapi_base"
+  },
+  "listen_addr": ":8080",
+  "secret_key": "change-me-to-a-long-random-secret",
+  "allowed_domains": []
+}
